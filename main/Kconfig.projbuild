@@ -1,0 +1,122 @@
+menu "MyVoltStar v2 Configuration"
+
+    choice VOLT_BUS_DRIVER
+        prompt "Vehicle OBD/CAN Bus Driver"
+        default VOLT_BUS_SWCAN_TWAI
+        config VOLT_BUS_SWCAN_TWAI
+            bool "Onboard SW-CAN via ESP32 TWAI + NCV7356/TH8056"
+        config VOLT_BUS_STN_UART
+            bool "Onboard STN1170 / STN2120 via UART"
+    endchoice
+
+    config VOLT_HSCAN_MCP2515
+        bool "Enable optional SPI MCP2515 HS-CAN telemetry hook (unverified)"
+        default n
+        depends on VOLT_BUS_SWCAN_TWAI
+
+    choice VOLT_TRANSPORT
+        prompt "Remote Uplink Transport"
+        default VOLT_TRANSPORT_LTE_MQTT
+        config VOLT_TRANSPORT_LTE_MQTT
+            bool "4G LTE Cat-1 (SIM7670G / A7670E) + TLS MQTT"
+        config VOLT_TRANSPORT_MESHTASTIC_UART
+            bool "Meshtastic 3-wire 3.3 V UART (TEXTMSG)"
+        config VOLT_TRANSPORT_WIFI_MQTT
+            bool "Wi-Fi + TLS MQTT (garage / bench testing)"
+    endchoice
+
+    menu "Onboard SW-CAN (TWAI + NCV7356/TH8056) Pins"
+        depends on VOLT_BUS_SWCAN_TWAI
+        config VOLT_TWAI_TX_GPIO
+            int "TWAI TX GPIO"
+            default 21
+        config VOLT_TWAI_RX_GPIO
+            int "TWAI RX GPIO"
+            default 22
+        config VOLT_SWCAN_M0_GPIO
+            int "NCV7356/TH8056 MODE0 GPIO"
+            default 18
+        config VOLT_SWCAN_M1_GPIO
+            int "NCV7356/TH8056 MODE1 GPIO"
+            default 19
+    endmenu
+
+    menu "Onboard STN1170 / STN2120 UART Pins"
+        depends on VOLT_BUS_STN_UART
+        config VOLT_STN_UART_PORT
+            int "STN UART port (1 or 2)"
+            default 2
+        config VOLT_STN_TX_GPIO
+            int "STN UART TX GPIO"
+            default 21
+        config VOLT_STN_RX_GPIO
+            int "STN UART RX GPIO"
+            default 22
+        config VOLT_STN_BAUD
+            int "STN UART baud rate"
+            default 9600
+    endmenu
+
+    menu "Meshtastic 3-wire UART Pins"
+        depends on VOLT_TRANSPORT_MESHTASTIC_UART
+        config VOLT_MESH_UART_PORT
+            int "Meshtastic UART port (1 or 2)"
+            default 1
+        config VOLT_MESH_TX_GPIO
+            int "Meshtastic UART TX GPIO (to node RXD)"
+            default 17
+        config VOLT_MESH_RX_GPIO
+            int "Meshtastic UART RX GPIO (from node TXD)"
+            default 16
+        config VOLT_MESH_BAUD
+            int "Meshtastic UART baud rate"
+            default 38400
+    endmenu
+
+    menu "4G LTE Cat-1 Modem Pins"
+        depends on VOLT_TRANSPORT_LTE_MQTT
+        config VOLT_MODEM_TX_GPIO
+            int "Modem UART TX GPIO"
+            default 26
+        config VOLT_MODEM_RX_GPIO
+            int "Modem UART RX GPIO"
+            default 27
+        config VOLT_MODEM_PWRKEY_GPIO
+            int "Modem PWRKEY GPIO"
+            default 4
+        config VOLT_MODEM_DTR_GPIO
+            int "Modem DTR GPIO (-1 unused)"
+            default 25
+        config VOLT_MODEM_RI_GPIO
+            int "Modem RI GPIO (-1 unused)"
+            default 33
+        config VOLT_MODEM_RESET_GPIO
+            int "Modem RESET GPIO (-1 unused)"
+            default 5
+        config VOLT_MODEM_POWER_EN_GPIO
+            int "Modem POWER_EN GPIO (-1 unused)"
+            default 12
+        config VOLT_MODEM_BAUD
+            int "Modem UART baud rate"
+            default 115200
+    endmenu
+
+    menu "12 V Automotive Battery Guard & Setup"
+        config VOLT_12V_ADC_GPIO
+            int "12 V voltage divider ADC GPIO (-1 disabled)"
+            default 34
+        config VOLT_12V_DIVIDER_X1000
+            int "12 V resistor divider ratio * 1000 (47k/10k = 5700)"
+            default 5700
+        config VOLT_12V_SLEEP_MV
+            int "Enter low-12V deep sleep below (mV)"
+            default 11800
+        config VOLT_12V_WAKE_MV
+            int "Resume normal operation at or above (mV)"
+            default 12200
+        config VOLT_SETUP_BUTTON_GPIO
+            int "Hold low at boot to launch VOLT-REMOTE-SETUP AP"
+            default 0
+    endmenu
+
+endmenu

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440">
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 13px; fill: #475569; }
+      .box-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-size: 11px; fill: #475569; }
+      .pin { font-size: 11px; font-weight: 600; fill: #1e293b; }
+      .badge { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+      .path-lbl { font-size: 11px; font-weight: 700; }
+    </style>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- White Card Background -->
+  <rect x="0" y="0" width="1100" height="440" rx="12" fill="#ffffff"/>
+  <rect x="12" y="12" width="1076" height="416" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="34" y="46" class="title">MyVoltStar v2 — Selectable Remote Transport Architecture</text>
+  <text x="34" y="66" class="subtitle">One ESP-IDF v5.3 firmware · Choose 4G LTE Cat-1 (TLS MQTT), Meshtastic LoRa Mesh (3-wire UART), or Wi-Fi (bench/garage)</text>
+
+  <!-- Left: Car + ESP32 OBD Module -->
+  <g transform="translate(34, 150)">
+    <rect x="0" y="0" width="215" height="175" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+    <rect x="0" y="0" width="215" height="32" rx="8" fill="#1e293b"/>
+    <rect x="0" y="22" width="215" height="10" fill="#1e293b"/>
+    <text x="14" y="21" class="badge">Volt / Ampera + ESP32 OBD</text>
+    <text x="14" y="54" class="pin">Car Bus (Kconfig selectable):</text>
+    <text x="14" y="72" class="box-sub">• SW-CAN TWAI + NCV7356/TH8056</text>
+    <text x="14" y="88" class="box-sub">• OR STN1170 / STN2120 UART</text>
+    <line x1="14" y1="102" x2="201" y2="102" stroke="#cbd5e1"/>
+    <text x="14" y="120" class="pin">Actions: Lock, Unlock, Driver,</text>
+    <text x="14" y="136" class="pin">Hatch, Precond, Stop, Status</text>
+    <text x="14" y="158" class="box-sub">12 V ADC guard (&lt;11.8 V sleep)</text>
+  </g>
+
+  <!-- PATH A: 4G LTE Cat-1 (Top Row) -->
+  <g transform="translate(305, 92)">
+    <rect x="0" y="0" width="760" height="122" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="12" y="10" width="265" height="22" rx="4" fill="#0284c7"/>
+    <text x="22" y="25" class="badge" font-size="11">PATH A — 4G LTE Cat-1 + TLS MQTT</text>
+
+    <!-- Modem Box -->
+    <rect x="14" y="42" width="205" height="68" rx="6" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="24" y="62" class="box-title" font-size="12.5">SIM7670G / A7670E</text>
+    <text x="24" y="79" class="box-sub">PPP / CMUX over UART</text>
+    <text x="24" y="96" class="box-sub">Profiles: t_sim7670g_s3 / a7670e</text>
+
+    <!-- TLS MQTT Broker Box -->
+    <rect x="275" y="42" width="215" height="68" rx="6" fill="#ffffff" stroke="#7dd3fc" stroke-width="1.5"/>
+    <text x="285" y="62" class="box-title" font-size="12.5">TLS MQTT Broker</text>
+    <text x="285" y="79" class="box-sub">mqtts://mqtt.example.com:8883</text>
+    <text x="285" y="96" class="box-sub">myvoltstar/volt-01/{state,cmd/+}</text>
+
+    <!-- Home Assistant Auto-Discovery Box -->
+    <rect x="546" y="42" width="200" height="68" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="556" y="62" class="box-title" font-size="12.5">Home Assistant</text>
+    <text x="556" y="79" class="box-sub">MQTT Auto-Discovery</text>
+    <text x="556" y="96" class="box-sub">7 buttons · 5 sensors · LWT</text>
+
+    <!-- Internal arrows -->
+    <path d="M 219 76 L 273 76" stroke="#0284c7" stroke-width="2.2" fill="none" marker-end="url(#arr-sky)" marker-start="url(#arr-sky)"/>
+    <text x="231" y="68" class="path-lbl" fill="#0369a1">4G</text>
+    <path d="M 490 76 L 544 76" stroke="#0284c7" stroke-width="2.2" fill="none" marker-end="url(#arr-sky)" marker-start="url(#arr-sky)"/>
+    <text x="502" y="68" class="path-lbl" fill="#0369a1">TLS</text>
+  </g>
+
+  <!-- PATH B: Meshtastic LoRa Mesh (Bottom Row) -->
+  <g transform="translate(305, 232)">
+    <rect x="0" y="0" width="760" height="140" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="12" y="10" width="320" height="22" rx="4" fill="#16a34a"/>
+    <text x="22" y="25" class="badge" font-size="11">PATH B — Meshtastic LoRa Mesh (No SIM / Zero Fee)</text>
+
+    <!-- Car Meshtastic Node -->
+    <rect x="14" y="42" width="195" height="84" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="24" y="61" class="box-title" font-size="12.5">Car Meshtastic Node</text>
+    <text x="24" y="78" class="box-sub">3-wire 3.3 V UART (38400)</text>
+    <text x="24" y="94" class="box-sub">TX17 → RXD · RX16 ← TXD</text>
+    <text x="24" y="110" class="box-sub">SerialModule: TEXTMSG</text>
+
+    <!-- LoRa Private Channel -->
+    <rect x="255" y="42" width="235" height="84" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="265" y="61" class="box-title" font-size="12.5">LoRa Mesh (Private PSK)</text>
+    <text x="265" y="78" class="box-sub">Compact &lt;80 B text frames:</text>
+    <text x="265" y="94" class="pin">VOLT C pin=4821 precond</text>
+    <text x="265" y="110" class="pin">VOLT A precond ok · VOLT S ...</text>
+
+    <!-- Home Gateway + HA -->
+    <rect x="536" y="42" width="210" height="84" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="546" y="61" class="box-title" font-size="12.5">Home Node → HA</text>
+    <text x="546" y="78" class="box-sub">Meshtastic MQTT JSON</text>
+    <text x="546" y="94" class="box-sub">msh/EU_868/2/json/...</text>
+    <text x="546" y="110" class="box-sub">Phone app (N0CALL-9) works too!</text>
+
+    <!-- Internal arrows -->
+    <path d="M 209 84 L 253 84" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+    <text x="219" y="76" class="path-lbl" fill="#15803d">RF</text>
+    <path d="M 490 84 L 534 84" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#arr-green)" marker-start="url(#arr-green)"/>
+    <text x="498" y="76" class="path-lbl" fill="#15803d">RF</text>
+  </g>
+
+  <!-- Branch Arrows from ESP32 OBD Module to Path A & Path B -->
+  <path d="M 249 215 L 276 215 L 276 168 L 305 168" stroke="#0284c7" stroke-width="2.6" fill="none" marker-end="url(#arr-sky)"/>
+  <path d="M 249 260 L 276 260 L 276 316 L 305 316" stroke="#16a34a" stroke-width="2.6" fill="none" marker-end="url(#arr-green)"/>
+
+  <!-- Path C Note -->
+  <rect x="34" y="384" width="1031" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="48" y="403" class="box-sub"><tspan font-weight="700" fill="#0f172a">Path C (Garage / Bench Testing):</tspan> Select <tspan font-weight="700">wifi_swcan</tspan> to connect over home Wi-Fi directly to the same TLS MQTT broker and Home Assistant Auto-Discovery entities.</text>
+</svg>
