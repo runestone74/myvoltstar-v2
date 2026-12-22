@@ -69,3 +69,8 @@ make test
 
 - [docs/wiring.md](docs/wiring.md) — Pinouts, SW-CAN transceiver wiring, STN UART wiring, Meshtastic node pinouts, and 12 V protection.
 - [docs/home-assistant.md](docs/home-assistant.md) — Home Assistant MQTT Auto-Discovery (4G / Wi-Fi) and Meshtastic MQTT JSON integration.
+
+
+## Credits & Acknowledgments
+
+MyVoltStar v2 builds on the original **MyVoltStar** project created by **Brian ([@brianbri6](https://github.com/brianbri6))**. Brian created MyVoltStar and pioneered DIY remote control and telemetry for the Chevrolet Volt / Opel Ampera, including early ports to the LilyGO T-Call SIM800 with MQTT. Many thanks to Brian for the original idea and groundwork that made this project possible.
