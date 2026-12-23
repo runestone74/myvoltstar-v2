@@ -74,3 +74,7 @@ make test
 ## Credits & Acknowledgments
 
 MyVoltStar v2 builds on the original **MyVoltStar** project created by **Brian ([@brianbri6](https://github.com/brianbri6))**. Brian created MyVoltStar and pioneered DIY remote control and telemetry for the Chevrolet Volt / Opel Ampera, including early ports to the LilyGO T-Call SIM800 with MQTT. Many thanks to Brian for the original idea and groundwork that made this project possible.
+
+## Support
+
+If you find this project useful and want to support ongoing development, you can [buy me a coffee on Ko-fi](https://ko-fi.com/runestone74).
